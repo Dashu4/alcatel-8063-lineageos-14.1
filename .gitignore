@@ -1,0 +1,12 @@
+# Private device backups (nvram, pro_info, preloader, etc.) and local tools
+backups/
+tools/
+trees/
+out/
+
+# Build / Python / OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

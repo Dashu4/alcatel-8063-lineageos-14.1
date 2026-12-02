@@ -1,0 +1,10 @@
+# Recovery fstab v2 for Alcatel OT-8063 OTA packaging (boot/recovery staged in /tmp for offset dd)
+/tmp/boot_target.img      /boot         emmc    defaults    defaults
+/tmp/recovery_target.img  /recovery     emmc    defaults    defaults
+/dev/block/mmcblk0p7      /system       ext4    ro          wait
+/dev/block/mmcblk0p8      /cache        ext4    defaults    defaults
+/dev/block/mmcblk0p9      /data         ext4    defaults    defaults
+/dev/block/mmcblk0p5      /custom       ext4    ro          wait
+/dev/block/mmcblk0p6      /frp          emmc    defaults    defaults
+/dev/block/mmcblk1p1      /external_sd  vfat    defaults    defaults
+/dev/block/sda1           /usbotg       auto    defaults    defaults

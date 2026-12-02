@@ -1,0 +1,21 @@
+on init
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 0E8D
+    write /sys/class/android_usb/android0/idProduct 2008
+    write /sys/class/android_usb/android0/functions mtp
+    write /sys/class/android_usb/android0/enable 1
+
+    write /sys/devices/platform/mt_usb/cmode 2
+
+on property:ro.debuggable=1
+    write /sys/devices/platform/mt_usb/cmode 1
+
+on boot
+    start tp_cfg_init
+
+service tp_cfg_init /sbin/sh -c "until grep -q ' /data ' /proc/mounts; do sleep 1; done; mkdir -p /data/goodix; chmod 0777 /data/goodix; sleep 1; echo 1 > /sys/class/misc/tp_cfg/cfg_load_enable"
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

@@ -1,0 +1,4 @@
+# AEE disabled for LineageOS 14.1 (libdirect-coredump.so and aee_core_forwarder are stock MTK blobs)
+# on init
+#     export LD_PRELOAD libdirect-coredump.so
+#     write /proc/self/coredump_filter 39

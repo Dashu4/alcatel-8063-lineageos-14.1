@@ -1,0 +1,46 @@
+FROM ubuntu:16.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    bc \
+    bison \
+    build-essential \
+    ccache \
+    curl \
+    flex \
+    g++-multilib \
+    gcc-multilib \
+    git \
+    gnupg \
+    gperf \
+    imagemagick \
+    lib32ncurses5-dev \
+    lib32readline6-dev \
+    lib32z1-dev \
+    libesd0-dev \
+    liblz4-tool \
+    libncurses5-dev \
+    libsdl1.2-dev \
+    libssl-dev \
+    libwxgtk3.0-dev \
+    libxml2 \
+    libxml2-utils \
+    lzop \
+    openjdk-8-jdk \
+    perl \
+    pngcrush \
+    python \
+    rsync \
+    schedtool \
+    squashfs-tools \
+    unzip \
+    xsltproc \
+    zip \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+ENV USE_CCACHE=1
+RUN sed -i 's/TLSv1, //g; s/TLSv1.1, //g' /etc/java-8-openjdk/security/java.security && useradd -m -u 1000 builder
+WORKDIR /src

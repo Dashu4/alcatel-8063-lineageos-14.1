@@ -1,0 +1,112 @@
+USE_CAMERA_STUB := false
+
+DEVICE_DIR := device/alcatel/8063
+VENDOR_DIR := vendor/alcatel/8063
+
+TARGET_SPECIFIC_HEADER_PATH := $(DEVICE_DIR)/include
+-include $(VENDOR_DIR)/BoardConfigVendor.mk
+
+# Platform
+TARGET_BOARD_PLATFORM := mt8127
+TARGET_BOARD_PLATFORM_GPU := mali-450mp4
+
+# Arch
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_VARIANT := cortex-a7
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_SMP := true
+ARCH_ARM_HAVE_TLS_REGISTER := true
+ARCH_ARM_HAVE_NEON := true
+
+TARGET_NO_BOOTLOADER := true
+BOARD_HAS_NO_SELECT_BUTTON := true
+TARGET_BOOTLOADER_BOARD_NAME := kr070
+TARGET_OTA_ASSERT_DEVICE := 8063,Pixi4-7_WIFI,kr070
+TARGET_INIT_VENDOR_LIB := libinit_8063
+
+# Partition sizes (verified from /proc/dumchar_info)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 4274520064
+BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_FLASH_BLOCK_SIZE := 131072
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_SPARSE_EXT_DISABLED := false
+
+BACKLIGHT_PATH := "/sys/class/leds/lcd-backlight/brightness"
+TARGET_USE_CUSTOM_LUN_FILE_PATH := /sys/devices/platform/mt_usb/musb-hdrc.0.auto/gadget/lun%d/file
+
+# Kernel (verified stock 3.18.22+ zImage + exact OT-8063 bootimg offsets)
+TARGET_PREBUILT_KERNEL := $(DEVICE_DIR)/prebuilt/zImage
+BOARD_KERNEL_CMDLINE := androidboot.selinux=permissive
+BOARD_KERNEL_BASE := 0x80000000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_DIR)/mkbootimg.mk
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_DIR)/releasetools
+BOARD_MKBOOTIMG_ARGS := --cmdline "$(BOARD_KERNEL_CMDLINE)" --base 0x80000000 --pagesize 2048 --kernel_offset 0x00008000 --ramdisk_offset 0x04000000 --second_offset 0x00f00000 --tags_offset 0x06900000 --board 1487836110
+
+# MTK flags
+BOARD_HAS_MTK_HARDWARE := true
+MTK_HARDWARE := true
+BOARD_HAS_MTK := true
+MTK_HWC_CHIP := mt8127
+MTK_HWC_SUPPORT := true
+MTK_WFD_SUPPORT := true
+MTK_PQ_SUPPORT := true
+MTK_ION_SUPPORT := true
+MTK_HDMI_SUPPORT := false
+MTK_SENSOR_SUPPORT := true
+
+TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp -DREFRESH_RATE=60 -DMTK_HARDWARE -DADD_LEGACY_ACQUIRE_BUFFER_SYMBOL -DNO_SECURE_DISCARD
+TARGET_GLOBAL_CPPFLAGS += -DMTK_HARDWARE -mfpu=neon -mfloat-abi=softfp
+
+# Graphics
+USE_OPENGL_RENDERER := true
+BOARD_EGL_CFG := $(DEVICE_DIR)/configs/egl.cfg
+TARGET_USES_C2D_COMPOSITION := true
+TARGET_USES_OVERLAY := true
+TARGET_USES_ION := true
+TARGET_DISPLAY_USE_RETIRE_FENCE := true
+MAX_EGL_CACHE_KEY_SIZE := 12*1024
+MAX_EGL_CACHE_SIZE := 1024*1024
+BOARD_EGL_NEEDS_HANDLE_VALUE := true
+TARGET_HAS_LEGACY_CAMERA_HAL1 := true
+TARGET_USES_MEDIA_EXTENSIONS := true
+TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+
+# WIFI (MediaTek WMT)
+BOARD_WLAN_DEVICE := MediaTek
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+BOARD_HOSTAPD_DRIVER := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_mt66xx
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_mt66xx
+WIFI_DRIVER_FW_PATH_PARAM := /dev/wmtWifi
+WIFI_DRIVER_FW_PATH_AP := AP
+WIFI_DRIVER_FW_PATH_STA := STA
+WIFI_DRIVER_FW_PATH_P2P := P2P
+WIFI_DRIVER_STATE_CTRL_PARAM := /dev/wmtWifi
+WIFI_DRIVER_STATE_ON := 1
+WIFI_DRIVER_STATE_OFF := 0
+
+# Bluetooth
+BOARD_HAVE_BLUETOOTH := true
+BOARD_HAVE_BLUETOOTH_MTK := true
+BOARD_BLUETOOTH_DOES_NOT_USE_RFKILL := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_DIR)/bluetooth
+
+# Recovery
+TARGET_RECOVERY_FSTAB := $(DEVICE_DIR)/recovery.fstab
+
+# Shims (targeted via LINKER_FORCED_SHIM_LIBS; never global TARGET_LDPRELOAD)
+LINKER_FORCED_SHIM_LIBS := /system/lib/egl/libGLES_mali.so|libmtk_symbols.so:/system/lib/libMtkOmxVenc.so|libmtk_symbols.so:/system/lib/libMtkOmxVdecEx.so|libmtk_symbols.so:/system/lib/libcam_utils.so|libmtk_symbols.so:/system/vendor/lib/libwvm.so|libmtk_symbols.so:/system/bin/thermal|liblog.so:/system/lib/hw/audio.primary.mt8127.so|libmtk_symbols.so:/system/lib/libmtkjpeg.so|libmtk_symbols.so:/system/lib/hw/camera.mt8127.so|libmtk_symbols.so
+
+# SELinux (Android 6.0 3.18.22 kernel lacks Nougat AVTAB_XPERMS v30; build v29)
+POLICYVERS := 29
+BOARD_SECCOMP_POLICY := $(DEVICE_DIR)/seccomp
+BOARD_SEPOLICY_DIRS += $(DEVICE_DIR)/sepolicy

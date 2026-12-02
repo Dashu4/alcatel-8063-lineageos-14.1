@@ -580,6 +580,7 @@ service thermal /system/bin/thermal
     class main
     user system
     group system
+    disabled
 
 service thermald /system/bin/thermald
     class main
@@ -876,7 +877,7 @@ service ipod /system/bin/ipod
 service enableswap /system/bin/sh /enableswap.sh
     class core
     oneshot
-    seclabel u:r:enableswap:s0
+    seclabel u:r:init:s0
 
 #monitor battery status
 service batterywarning /system/bin/batterywarning

@@ -26,8 +26,7 @@ Device trees, vendor blobs, shims, and Docker/WSL2 build scripts for **Alcatel O
 - **Working:** Display & Mali-450 hardware composition, Touch, Wi-Fi, Audio, Camera (front & back), Bluetooth
 - **Hardware Notes:**
   - `Pixi4-7_WIFI` has no GPS hardware.
-  - Micro-USB port does not supply 5V VBUS boost for passive USB OTG devices (requires an externally powered USB hub/Y-cable).
-
+ 
 ## Key MT8127 + Android 6.0 Kernel Compatibility Fixes
 - `POLICYVERS := 29` (strips Nougat `xperm` rules so the Android 6.0 `3.18.22+` kernel loads `/sepolicy` cleanly)
 - `init.aee.rc` disables stock `LD_PRELOAD libdirect-coredump.so`

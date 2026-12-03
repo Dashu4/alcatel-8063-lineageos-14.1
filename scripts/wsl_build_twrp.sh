@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WIN_PROJ="/mnt/c/Users/Phoenix Solutions/.gemini/antigravity/scratch/alcatel-8063-rom"
+WIN_PROJ="/mnt/c/Users/scratch/alcatel-8063-rom"
 TWRP_DIR="$HOME/twrp-6.0"
 
 mkdir -p "$TWRP_DIR/device/alcatel/8063" "$WIN_PROJ/out"

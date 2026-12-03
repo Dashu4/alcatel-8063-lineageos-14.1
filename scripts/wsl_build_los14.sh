@@ -2,7 +2,7 @@
 set -euo pipefail
 
 TARGET="${1:-bacon}"
-WIN_PROJ="/mnt/c/Users/Phoenix Solutions/.gemini/antigravity/scratch/alcatel-8063-rom"
+WIN_PROJ="/mnt/c/Users/scratch/alcatel-8063-rom"
 LOS_DIR="$HOME/los-14.1"
 
 mkdir -p "$LOS_DIR/device/alcatel" "$LOS_DIR/vendor/alcatel" "$WIN_PROJ/out"

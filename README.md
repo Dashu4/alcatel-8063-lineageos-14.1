@@ -2,6 +2,11 @@
 
 Device trees, vendor blobs, shims, and Docker/WSL2 build scripts for **Alcatel OT-8063** (`Pixi4-7_WIFI`, board `topwise/kr070`).
 
+## Screenshots
+| Desktop | App Drawer | About Tablet |
+| :---: | :---: | :---: |
+| ![Desktop](screenshots/desktop.png) | ![App Drawer](screenshots/app_drawer.png) | ![About Tablet](screenshots/about_tablet.png) |
+
 ## Hardware Specifications
 - **SoC:** MediaTek MT8127 (ARMv7 Cortex-A7, 32-bit)
 - **GPU:** ARM Mali-450 MP4

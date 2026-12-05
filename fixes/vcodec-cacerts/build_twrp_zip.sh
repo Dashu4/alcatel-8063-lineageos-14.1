@@ -4,8 +4,9 @@ OUT="/mnt/c/Users/Phoenix Solutions/.gemini/antigravity/scratch/alcatel-8063-rom
 SRC="$OUT/twrp-fix-zip"
 ZIP="$OUT/8063-vcodec-cacerts-fix-twrp.zip"
 
-mkdir -p "$SRC/system/etc/security/cacerts"
+mkdir -p "$SRC/system/etc/security/cacerts" "$SRC/system/vendor/overlay"
 cp -f "$OUT/cacerts/"*.0 "$SRC/system/etc/security/cacerts/"
+cp -f "$OUT/SystemUINavbarGrey.apk" "$OUT/SettingsBlackOverlay.apk" "$SRC/system/vendor/overlay/"
 sed -i 's/\r$//' \
   "$SRC/META-INF/com/google/android/update-binary" \
   "$SRC/META-INF/com/google/android/updater-script" \

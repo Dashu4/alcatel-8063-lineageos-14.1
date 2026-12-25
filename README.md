@@ -28,7 +28,7 @@ Device trees, vendor blobs, shims, and Docker/WSL2 build scripts for **Alcatel O
 - `docs/` — Research & bringup notes
 
 ## Status (LineageOS 14.1 / Android 7.1.2)
-- **Working:** Display & Mali-450 hardware composition, Touch, Wi-Fi, Audio, Camera (front & back), Bluetooth
+- **Working:** Display & Mali-450 hardware composition, Touch, Wi-Fi, Audio, Camera (front & back), Bluetooth, Hardware H.264 Video (`vcodec-perms.rc`), Wireless Android Auto (OpenHU — see [docs/OPENHU_WIRELESS_SETUP.md](docs/OPENHU_WIRELESS_SETUP.md))
 - **Hardware Notes:**
   - `Pixi4-7_WIFI` has no GPS hardware.
  

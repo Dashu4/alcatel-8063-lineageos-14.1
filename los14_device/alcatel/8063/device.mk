@@ -89,3 +89,15 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     persist.sys.usb.config=mtp,adb
 
 $(call inherit-product-if-exists, vendor/alcatel/8063/8063-vendor.mk)
+
+# Built-in fixes: /dev/Vcodec & /dev/MTK_SMI perms, Modern Root CAs, Overlays, F-Droid, AccA
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/vcodec-perms.rc:system/etc/init/vcodec-perms.rc \
+    $(LOCAL_PATH)/configs/overlay-apks/SystemUINavbarGrey.apk:system/vendor/overlay/SystemUINavbarGrey.apk \
+    $(LOCAL_PATH)/configs/overlay-apks/SettingsBlackOverlay.apk:system/vendor/overlay/SettingsBlackOverlay.apk
+
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*.0,$(LOCAL_PATH)/configs/cacerts,system/etc/security/cacerts)
+
+PRODUCT_PACKAGES += \
+    F-Droid \
+    AccA

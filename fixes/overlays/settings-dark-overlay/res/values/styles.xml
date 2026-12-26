@@ -6,6 +6,22 @@
         <item name="android:colorPrimary">#ff121212</item>
         <item name="android:colorPrimaryDark">#ff000000</item>
         <item name="android:colorAccent">#ff00e5ff</item>
+        <item name="android:colorControlNormal">@android:color/white</item>
+        <item name="android:textColorPrimary">#ffffffff</item>
+        <item name="android:textColorSecondary">#ffb0bec5</item>
         <item name="android:navigationBarColor">#ff262a30</item>
+        <item name="android:alertDialogTheme">@android:style/Theme.Material.Dialog.Alert</item>
+    </style>
+
+    <style name="ThemeOverlay.AlertDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#ff00e5ff</item>
+    </style>
+
+    <style name="Theme.AlertDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#ff00e5ff</item>
+    </style>
+
+    <style name="Theme.DialogWhenLarge" parent="@android:style/Theme.Material.DialogWhenLarge">
+        <item name="android:colorAccent">#ff00e5ff</item>
     </style>
 </resources>

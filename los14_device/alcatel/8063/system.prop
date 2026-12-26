@@ -30,3 +30,14 @@ dalvik.vm.heapsize=256m
 dalvik.vm.heaptargetutilization=0.75
 dalvik.vm.heapminfree=512k
 dalvik.vm.heapmaxfree=2m
+
+# Car-tablet & 1GB RAM optimizations
+wifi.supplicant_scan_interval=120
+pm.sleep_mode=1
+ro.config.max_starting_bg=4
+ro.sys.fw.bg_apps_limit=12
+windowsmgr.max_events_per_sec=120
+ro.media.enc.jpeg.quality=90
+persist.sys.ui.hw=1
+debug.egl.hw=1
+ro.telephony.call_ring.delay=0
